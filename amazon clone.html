@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Amazon Clone — HTML & CSS Only</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#eaeded;
+      --card:#fff;
+      --ink:#0f1111;
+      --muted:#565959;
+      --brand:#febd69; /* Amazon-ish orange */
+      --brand-dark:#f3a847;
+      --nav:#131921;   /* Top nav dark */
+      --nav-l2:#232f3e;/* Secondary nav */
+      --success:#007600;
+      --star:#ffa41c;
+      --link:#007185;
+      --badge:#232f3e;
+      --badge-text:#fff;
+      --footer:#0f1111;
+      --maxw: 1400px;
+      --radius: 16px;
+      --shadow: 0 6px 24px rgba(0,0,0,.06);
+    }*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.4;
+}
+
+/* ===== Top Header ===== */
+.topbar{
+  position:sticky; top:0; z-index:1000;
+  background:var(--nav);
+  color:#fff;
+  box-shadow:0 2px 8px rgba(0,0,0,.2);
+}
+.topbar .wrap{max-width:var(--maxw); margin:auto; display:flex; align-items:center; gap:12px; padding:8px 16px;}
+.logo{display:flex; align-items:center; gap:8px; text-decoration:none; color:#fff; padding:6px 8px; border-radius:12px;}
+.logo:hover{outline:2px solid rgba(255,255,255,.2)}
+.logo svg{width:36px; height:36px}
+.logo b{font-weight:700; letter-spacing:.2px}
+
+.deliver{display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:12px;}
+.deliver small{display:block; color:#c7c7c7; font-size:11px}
+.deliver strong{display:block; font-size:12px}
+.deliver:hover{outline:2px solid rgba(255,255,255,.2)}
+
+.search{flex:1; display:flex; align-items:stretch;}
+.search select{appearance:none; border:none; background:#e6e6e6; padding:0 10px; border-radius:12px 0 0 12px; font-size:13px}
+.search input{flex:1; border:none; font-size:14px; padding:12px 12px}
+.search button{border:none; background:var(--brand); padding:0 16px; border-radius:0 12px 12px 0; cursor:pointer;}
+.search button:hover{background:var(--brand-dark)}
+
+.account, .orders, .cart{padding:6px 10px; border-radius:12px; text-align:left; text-decoration:none; color:#fff}
+.account small, .orders small{display:block; color:#c7c7c7; font-size:11px}
+.account strong, .orders strong{font-size:12px}
+.account:hover, .orders:hover, .cart:hover{outline:2px solid rgba(255,255,255,.2)}
+
+.cart{display:flex; align-items:center; gap:8px}
+.cart .count{background:var(--brand); color:#111; font-weight:700; padding:2px 7px; border-radius:12px}
+
+/* ===== Secondary Nav ===== */
+.subnav{
+  background:var(--nav-l2); color:#fff;
+}
+.subnav .wrap{max-width:var(--maxw); margin:auto; display:flex; align-items:center; gap:10px; padding:8px 16px;}
+.hamburger{display:none}
+.navlinks{display:flex; gap:14px; flex-wrap:wrap}
+.navlinks a{color:#fff; text-decoration:none; padding:6px 10px; border-radius:10px; font-size:13px}
+.navlinks a:hover{background:rgba(255,255,255,.1)}
+
+/* ===== Hero ===== */
+.hero{max-width:var(--maxw); margin:0 auto; padding:16px;}
+.hero-banner{
+  background:linear-gradient(90deg,#ffd3a3, #f0c14b 40%, #faa935);
+  border-radius:var(--radius);
+  min-height:220px; display:flex; align-items:center; justify-content:space-between; padding:28px; position:relative; overflow:hidden; box-shadow:var(--shadow);
+}
+.hero h1{font-size:28px; max-width:520px; margin:0}
+.hero p{margin:8px 0 16px; color:#333}
+.hero .cta{
+  display:inline-block; background:#111; color:#fff; text-decoration:none; padding:12px 18px; border-radius:12px; font-weight:600;
+}
+.hero .cta:hover{opacity:.9}
+.hero .illus{position:absolute; right:-20px; bottom:-10px; width:360px; max-width:50vw; opacity:.25; filter:contrast(1.2)}
+
+/* ===== Grid of shop boxes ===== */
+.grid{max-width:var(--maxw); margin:18px auto; padding:0 16px; display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:840px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hamburger{display:inline-flex; align-items:center; gap:8px}
+  .navlinks{display:none}
+  #menu-toggle:checked ~ .navlinks{display:flex}
+  .search select{display:none}
+}
+
+.box{background:var(--card); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:12px}
+.box h3{margin:0; font-size:18px}
+.box .thumbs{display:grid; grid-template-columns:repeat(2,1fr); gap:8px}
+.box .thumb{background:#f8f8f8; border-radius:12px; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; overflow:hidden}
+.box .thumb img{width:100%; height:100%; object-fit:cover}
+.box a.more{color:var(--link); text-decoration:none; font-weight:600}
+
+/* ===== Product Strip ===== */
+.strip{max-width:var(--maxw); margin:24px auto; padding:0 16px}
+.strip h2{font-size:20px; margin:0 0 12px}
+.row{display:grid; grid-auto-flow:column; grid-auto-columns:220px; gap:12px; overflow:auto; padding-bottom:6px}
+.card{background:var(--card); border-radius:14px; box-shadow:var(--shadow); padding:12px; display:flex; flex-direction:column; gap:8px}
+.card .img{background:#f8f8f8; border-radius:10px; height:160px; display:flex; align-items:center; justify-content:center; overflow:hidden}
+.card .img img{width:100%; height:100%; object-fit:cover}
+.title{font-size:14px; font-weight:600}
+.price{font-size:18px; font-weight:700}
+.old{color:#666; text-decoration:line-through; font-weight:500; font-size:12px}
+.rating{display:flex; align-items:center; gap:6px; font-size:12px; color:#333}
+.stars{letter-spacing:1px; color:var(--star)}
+.ship{color:var(--success); font-size:12px}
+.badge{background:var(--badge); color:var(--badge-text); padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; display:inline-block}
+
+/* ===== Sign-in promo ===== */
+.signin-promo{max-width:var(--maxw); margin:24px auto; padding:0 16px}
+.promo-card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; display:flex; align-items:center; justify-content:space-between; gap:12px}
+.promo-card p{margin:0}
+.promo-card a{background:var(--brand); border-radius:10px; padding:10px 14px; text-decoration:none; color:#111; font-weight:700}
+
+/* ===== Footer ===== */
+footer{margin-top:36px; background:var(--footer); color:#ddd}
+.backtotop{background:#37475a; text-align:center; padding:12px;}
+.backtotop a{color:#fff; text-decoration:none; font-weight:600}
+
+.footwrap{max-width:var(--maxw); margin:auto; padding:28px 16px; display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+.footwrap h4{color:#fff; margin:0 0 10px}
+.footwrap a{display:block; color:#ddd; text-decoration:none; padding:4px 0; font-size:14px}
+.footwrap a:hover{color:#fff}
+
+.copyright{border-top:1px solid #222; text-align:center; color:#aaa; padding:14px; font-size:12px}
+
+/* Utilities */
+.sr-only{position:absolute; left:-9999px}
+
+  </style>
+</head>
+<body>
+  <!-- ===== Top Navigation ===== -->
+  <header class="topbar">
+    <div class="wrap">
+      <a class="logo" href="#" aria-label="Amazon Home">
+        <svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true">
+          <circle cx="256" cy="256" r="200" fill="#f3a847"/>
+          <path d="M156 258c0-54 44-98 98-98s98 44 98 98h-48c0-28-22-50-50-50s-50 22-50 50h-48z" fill="#111"/>
+        </svg>
+        <b>amazn</b>
+      </a><div class="deliver" title="Choose your address">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C7.6 2 4 5.6 4 10c0 5.2 6.5 11.6 7.1 12.2.5.5 1.3.5 1.8 0C13.5 21.6 20 15.2 20 10c0-4.4-3.6-8-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z"/></svg>
+    <div>
+      <small>Deliver to</small>
+      <strong>India</strong>
+    </div>
+  </div>
+
+  <form class="search" role="search">
+    <label class="sr-only" for="cat">Category</label>
+    <select id="cat" aria-label="Category">
+      <option>All</option>
+      <option>Electronics</option>
+      <option>Fashion</option>
+      <option>Home</option>
+      <option>Books</option>
+    </select>
+    <label class="sr-only" for="q">Search</label>
+    <input id="q" placeholder="Search amazn.in" />
+    <button aria-label="Search">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="#111" aria-hidden="true"><path d="M10 2a8 8 0 105.3 14l4.9 4.9 1.4-1.4-4.9-4.9A8 8 0 0010 2zm0 2a6 6 0 110 12A6 6 0 0110 4z"/></svg>
+    </button>
+  </form>
+
+  <a class="account" href="#">
+    <small>Hello, sign in</small>
+    <strong>Account & Lists</strong>
+  </a>
+  <a class="orders" href="#">
+    <small>Returns</small>
+    <strong>& Orders</strong>
+  </a>
+  <a class="cart" href="#" aria-label="Cart">
+    <span class="count">0</span>
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4h-2l-1 2H1v2h2l3.6 7.6-1.35 2.45A1 1 0 006 20h12v-2H7.42a.2.2 0 01-.18-.1l.03-.06L8.1 16h7.45a1 1 0 00.92-.62L20.88 7H6.21l-.94-2zM7 22a2 2 0 100-4 2 2 0 000 4zm10 0a2 2 0 100-4 2 2 0 000 4z"/></svg>
+  </a>
+</div>
+
+  </header>  <!-- ===== Secondary Nav ===== -->  <nav class="subnav">
+    <div class="wrap">
+      <input type="checkbox" id="menu-toggle" class="sr-only" />
+      <label for="menu-toggle" class="hamburger" aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M3 6h18v2H3zM3 11h18v2H3zM3 16h18v2H3z"/></svg>
+        <span>All</span>
+      </label>
+      <div class="navlinks">
+        <a href="#">Best Sellers</a>
+        <a href="#">Mobiles</a>
+        <a href="#">Customer Service</a>
+        <a href="#">Today's Deals</a>
+        <a href="#">Fashion</a>
+        <a href="#">Electronics</a>
+        <a href="#">Home & Kitchen</a>
+        <a href="#">Amazon Pay</a>
+        <a href="#">Books</a>
+      </div>
+    </div>
+  </nav>  <!-- ===== Hero ===== -->  <section class="hero">
+    <div class="hero-banner">
+      <div>
+        <h1>Great Indian Festival — Early Deals on Electronics, Fashion & More</h1>
+        <p>Discover blockbuster prices and fast delivery across India. New deals drop daily!</p>
+        <a class="cta" href="#deals">Shop early deals</a>
+      </div>
+      <svg class="illus" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity="0.8"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g fill="url(#g)">
+          <circle cx="60" cy="60" r="50"/>
+          <rect x="120" y="40" width="120" height="80" rx="14"/>
+          <circle cx="220" cy="140" r="30"/>
+          <rect x="20" y="120" width="90" height="50" rx="12"/>
+        </g>
+      </svg>
+    </div>
+  </section>  <!-- ===== Shop by Category Boxes ===== -->  <section class="grid">
+    <article class="box">
+      <h3>Electronics & accessories</h3>
+      <div class="thumbs">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=800&auto=format&fit=crop" alt="Laptop"/></div>
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop" alt="Headphones"/></div>
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1585386959984-a4155223168f?q=80&w=800&auto=format&fit=crop" alt="Camera"/></div>
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=800&auto=format&fit=crop" alt="Phone"/></div>
+      </div>
+      <a class="more" href="#">See more</a>
+    </article><article class="box">
+  <h3>Home essentials</h3>
+  <div class="thumbs">
+    <div class="thumb"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=800&auto=format&fit=crop" alt="Cushions"/></div>
+    <div class="thumb"><img src="https://images.unsplash.com/photo-1552410260-0fd9b577afa8?q=80&w=800&auto=format&fit=crop" alt="Kitchen"/></div>
+    <div class="thumb"><img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?q=80&w=800&auto=format&fit=crop" alt="Lamp"/></div>
+    <div class="thumb"><img src="https://images.unsplash.com/photo-1501045661006-fcebe0257c3f?q=80&w=800&auto=format&fit=crop" alt="Plants"/></div>
+  </div>
+  <a class="more" href="#">Explore home</a>
+</article>
+
+<article class="box">
+  <h3>Fashion picks</h3>
+  <div class="thumbs">
+    <div class="thumb"><img src="https://images.unsplash.com/photo-1519744346362-d3c721cdac0c?q=80&w=800&auto=format&fit=crop" alt="Streetwear"/></div>
+    <div class="thumb"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=800&auto=format&fit=crop" alt="Shoes"/></div>
+    <div class="thumb"><img src="https://images.unsplash.com/photo-1503342217505-b0a15cf70489?q=80&w=800&auto=format&fit=crop" alt="Accessories"/></div>
+    <div class="thumb"><img src="https://images.unsplash.com/photo-1520975922203-bc1fff0c05a5?q=80&w=800&auto=format&fit=crop" alt="Jackets"/></div>
+  </div>
+  <a class="more" href="#">Shop fashion</a>
+</article>
+
+<article class="box">
+  <h3>Beauty & personal care</h3>
+  <div class="thumbs">
+    <div class="thumb"><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=800&auto=format&fit=crop" alt="Skincare"/></div>
+    <div class="thumb"><img src="https://images.unsplash.com/photo-1596464716121-e81ee0b4c3b6?q=80&w=800&auto=format&fit=crop" alt="Makeup"/></div>
+    <div class="thumb"><img src="https://images.unsplash.com/photo-1556228453-efd1e6c2d177?q=80&w=800&auto=format&fit=crop" alt="Fragrance"/></div>
+    <div class="thumb"><img src="https://images.unsplash.com/photo-1516726817505-f5ed825624d8?q=80&w=800&auto=format&fit=crop" alt="Hair care"/></div>
+  </div>
+  <a class="more" href="#">Discover beauty</a>
+</article>
+
+  </section>  <!-- ===== Product Strip: Deals ===== -->  <section id="deals" class="strip">
+    <h2>Today’s top deals</h2>
+    <div class="row">
+      <!-- Repeatable product card -->
+      <article class="card">
+        <div class="img"><img src="https://images.unsplash.com/photo-1512446816042-444d641267d4?q=80&w=800&auto=format&fit=crop" alt="Wireless Headphones"/></div>
+        <div class="badge">Deal</div>
+        <div class="title">Wireless Headphones with ANC</div>
+        <div class="rating"><span class="stars">★★★★★</span> <span>(2,341)</span></div>
+        <div><span class="price">₹2,999</span> <span class="old">₹5,999</span></div>
+        <div class="ship">FREE Delivery by Tomorrow</div>
+      </article><article class="card">
+    <div class="img"><img src="https://images.unsplash.com/photo-1511385348-a52b4a160dc2?q=80&w=800&auto=format&fit=crop" alt="Smartwatch"/></div>
+    <div class="badge">Limited time</div>
+    <div class="title">Smartwatch with SpO₂ & GPS</div>
+    <div class="rating"><span class="stars">★★★★☆</span> <span>(8,021)</span></div>
+    <div><span class="price">₹3,499</span> <span class="old">₹7,499</span></div>
+    <div class="ship">FREE Delivery by Wednesday</div>
+  </article>
+
+  <article class="card">
+    <div class="img"><img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?q=80&w=800&auto=format&fit=crop" alt="Mixer Grinder"/></div>
+    <div class="badge">Best Seller</div>
+    <div class="title">750W Mixer Grinder, 3 Jars</div>
+    <div class="rating"><span class="stars">★★★★☆</span> <span>(14,201)</span></div>
+    <div><span class="price">₹1,999</span> <span class="old">₹3,299</span></div>
+    <div class="ship">FREE Delivery</div>
+  </article>
+
+  <article class="card">
+    <div class="img"><img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=800&auto=format&fit=crop" alt="Books"/></div>
+    <div class="badge">Buy 2 Get 1</div>
+    <div class="title">Bestselling Paperback Bundle</div>
+    <div class="rating"><span class="stars">★★★★★</span> <span>(5,102)</span></div>
+    <div><span class="price">₹799</span> <span class="old">₹1,299</span></div>
+    <div class="ship">Prime eligible</div>
+  </article>
+
+  <article class="card">
+    <div class="img"><img src="https://images.unsplash.com/photo-1503342452485-86ff0a1563c2?q=80&w=800&auto=format&fit=crop" alt="Sneakers"/></div>
+    <div class="badge">Trending</div>
+    <div class="title">Men's Running Sneakers</div>
+    <div class="rating"><span class="stars">★★★★☆</span> <span>(1,204)</span></div>
+    <div><span class="price">₹2,199</span> <span class="old">₹3,999</span></div>
+    <div class="ship">FREE Delivery</div>
+  </article>
+</div>
+
+  </section>  <!-- ===== Sign-in Promo ===== -->  <section class="signin-promo">
+    <div class="promo-card">
+      <p><strong>Sign in</strong> for your best experience — personalized recommendations, faster checkout, and order updates.</p>
+      <a href="#">Sign in securely</a>
+    </div>
+  </section>  <!-- ===== Footer ===== -->  <footer>
+    <div class="backtotop"><a href="#">Back to top</a></div>
+    <div class="footwrap">
+      <div>
+        <h4>Get to Know Us</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Press Releases</a>
+        <a href="#">Amazon Science</a>
+      </div>
+      <div>
+        <h4>Connect with Us</h4>
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+      </div>
+      <div>
+        <h4>Make Money with Us</h4>
+        <a href="#">Sell on amazn</a>
+        <a href="#">Protect and Build Your Brand</a>
+        <a href="#">Amazon Global Selling</a>
+        <a href="#">Become an Affiliate</a>
+      </div>
+      <div>
+        <h4>Let Us Help You</h4>
+        <a href="#">COVID-19 and Amazon</a>
+        <a href="#">Your Account</a>
+        <a href="#">Returns Centre</a>
+        <a href="#">100% Purchase Protection</a>
+      </div>
+    </div>
+    <div class="copyright">© 2025 amazn clone demo. Built for learning purposes.</div>
+  </footer>
+</body>
+</html>
